@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import CampaignScheduling from '@/components/CampaignScheduling'
 
 interface CreateCampaignPageProps {
     params: { id: string }
@@ -22,6 +23,8 @@ export default function CreateCampaignPage({ params }: CreateCampaignPageProps) 
     const [loading, setLoading] = useState(false)
     const [fetchingAudiences, setFetchingAudiences] = useState(true)
     const [error, setError] = useState('')
+    const [scheduledAt, setScheduledAt] = useState('')
+    const [timezone, setTimezone] = useState('UTC')
     const router = useRouter()
 
     useEffect(() => {
@@ -58,6 +61,8 @@ export default function CreateCampaignPage({ params }: CreateCampaignPageProps) 
                     subject,
                     content,
                     audienceId,
+                    scheduledAt: scheduledAt || null,
+                    timezone,
                 }),
             })
 
@@ -191,6 +196,13 @@ export default function CreateCampaignPage({ params }: CreateCampaignPageProps) 
                                                 Supports basic HTML and markdown formatting.
                                             </p>
                                         </div>
+
+                                        <CampaignScheduling
+                                            scheduledAt={scheduledAt}
+                                            timezone={timezone}
+                                            onScheduledAtChange={setScheduledAt}
+                                            onTimezoneChange={setTimezone}
+                                        />
                                     </div>
 
                                     {error && (

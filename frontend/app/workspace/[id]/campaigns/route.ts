@@ -10,6 +10,8 @@ interface CreateCampaignRequest {
     subject: string
     content: string
     audienceId: string
+    scheduledAt?: string | null
+    timezone?: string
 }
 
 export async function POST(
@@ -68,6 +70,9 @@ export async function POST(
                 content: body.content.trim(),
                 audienceId: body.audienceId,
                 workspaceId: params.id,
+                scheduledAt: body.scheduledAt ? new Date(body.scheduledAt) : null,
+                timezone: body.timezone || 'UTC',
+                status: body.scheduledAt ? 'scheduled' : 'draft',
             },
         })
 

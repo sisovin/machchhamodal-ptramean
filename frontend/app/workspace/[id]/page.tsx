@@ -184,6 +184,27 @@ export default async function WorkspacePage({ params }: WorkspacePageProps) {
                             </div>
                         </div>
                     </div>
+
+                    <div className="mt-8">
+                        <div className="border-4 border-dashed border-gray-200 rounded-lg p-8">
+                            <div className="text-center">
+                                <h2 className="text-xl font-semibold text-gray-900 mb-4">
+                                    Templates
+                                </h2>
+                                <p className="text-gray-600 mb-6">
+                                    Use templates to quickly create audiences, campaigns, and freebies.
+                                </p>
+                                <div className="space-x-4">
+                                    <Link
+                                        href={`/workspace/${params.id}/templates`}
+                                        className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
+                                    >
+                                        Manage templates &rarr;
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </main>
         </div>

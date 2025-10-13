@@ -1,12 +1,13 @@
 {
     "name": "machchhamondal-ptramean-frontend",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "private": true,
     "scripts": {
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
-        "lint": "next lint"
+        "lint": "next lint",
+        "tscheck": "tsx --noEmit"
     },
     "dependencies": {
         "@prisma/client": "^6.17.1",
@@ -27,8 +28,8 @@
         "eslint-config-next": "15.5.2",
         "postcss": "^8.5.6",
         "prisma": "^6.17.1",
-        "tailwindcss": "^4.0.0",
-        "typescript": "5.6.2"
+        "tailwindcss": "^4.1.14",
+        "typescript": "5.9.3"
     },
     "packageManager": "pnpm@10.18.0+sha512.e804f889f1cecc40d572db084eec3e4881739f8dec69c0ff10d2d1beff9a4e309383ba27b5b750059d7f4c149535b6cd0d2cb1ed3aeb739239a4284a68f40cfa"
 }

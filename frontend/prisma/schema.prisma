@@ -23,6 +23,7 @@ model User {
 
   workspaces WorkspaceMember[]
   audiences   Audience[]
+  templates   Template[]
 
   @@map("users")
 }
@@ -37,6 +38,7 @@ model Workspace {
   members     WorkspaceMember[]
   audiences   Audience[]
   campaigns   Campaign[]
+  templates   Template[]
 
   @@map("workspaces")
 }
@@ -101,6 +103,7 @@ model Campaign {
   workspaceId String
   scheduledAt DateTime?
   sentAt      DateTime?
+  timezone    String   @default("UTC")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -128,4 +131,22 @@ model Delivery {
 
   @@unique([campaignId, subscriberId])
   @@map("deliveries")
+}
+
+model Template {
+  id          String   @id @default(cuid())
+  name        String
+  subject     String
+  content     String
+  category    String?  // newsletter, promotional, transactional, etc.
+  ownerId     String
+  workspaceId String
+  isPublic    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner       User      @relation(fields: [ownerId], references: [id])
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+
+  @@map("templates")
 }
