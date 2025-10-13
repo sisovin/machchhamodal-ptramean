@@ -106,7 +106,25 @@ export default async function AudienceDetailPage({ params }: AudienceDetailPageP
                                 href={`/workspace/${params.id}/audiences/${params.audienceId}/import`}
                                 className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
                             >
-                                Import Subscribers
+                                Import CSV
+                            </Link>
+                            <Link
+                                href={`/workspace/${params.id}/audiences/${params.audienceId}/add`}
+                                className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                            >
+                                Add Subscriber
+                            </Link>
+                            <a
+                                href={`/workspace/${params.id}/audiences/${params.audienceId}/export`}
+                                className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                            >
+                                Export CSV
+                            </a>
+                            <Link
+                                href={`/workspace/${params.id}/audiences/${params.audienceId}/tags`}
+                                className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                            >
+                                Manage Tags
                             </Link>
                             <Link
                                 href={`/workspace/${params.id}/audiences/${params.audienceId}/edit`}
@@ -148,10 +166,10 @@ export default async function AudienceDetailPage({ params }: AudienceDetailPageP
                                                             {subscriber.email}
                                                         </p>
                                                         <span className={`ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${subscriber.consentStatus === 'confirmed'
-                                                                ? 'bg-green-100 text-green-800'
-                                                                : subscriber.consentStatus === 'pending'
-                                                                    ? 'bg-yellow-100 text-yellow-800'
-                                                                    : 'bg-red-100 text-red-800'
+                                                            ? 'bg-green-100 text-green-800'
+                                                            : subscriber.consentStatus === 'pending'
+                                                                ? 'bg-yellow-100 text-yellow-800'
+                                                                : 'bg-red-100 text-red-800'
                                                             }`}>
                                                             {subscriber.consentStatus}
                                                         </span>
