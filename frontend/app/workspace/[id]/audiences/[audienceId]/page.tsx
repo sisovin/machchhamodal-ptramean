@@ -114,6 +114,12 @@ export default async function AudienceDetailPage({ params }: AudienceDetailPageP
                             >
                                 Add Subscriber
                             </Link>
+                            <Link
+                                href={`/workspace/${params.id}/audiences/${params.audienceId}/bulk`}
+                                className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                            >
+                                Bulk Operations
+                            </Link>
                             <a
                                 href={`/workspace/${params.id}/audiences/${params.audienceId}/export`}
                                 className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
@@ -125,6 +131,12 @@ export default async function AudienceDetailPage({ params }: AudienceDetailPageP
                                 className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
                             >
                                 Manage Tags
+                            </Link>
+                            <Link
+                                href={`/workspace/${params.id}/audiences/${params.audienceId}/segments`}
+                                className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                            >
+                                Manage Segments
                             </Link>
                             <Link
                                 href={`/workspace/${params.id}/audiences/${params.audienceId}/edit`}
@@ -187,6 +199,17 @@ export default async function AudienceDetailPage({ params }: AudienceDetailPageP
                                                             </span>
                                                         )}
                                                     </div>
+                                                </div>
+                                                <div className="flex items-center space-x-4">
+                                                    <Link
+                                                        href={`/workspace/${params.id}/audiences/${params.audienceId}/subscribers/${subscriber.id}`}
+                                                        className="text-blue-600 hover:text-blue-900 text-sm font-medium"
+                                                    >
+                                                        View
+                                                    </Link>
+                                                    <button className="text-gray-600 hover:text-gray-900 text-sm font-medium">
+                                                        Edit
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
