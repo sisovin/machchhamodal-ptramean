@@ -1,0 +1,23 @@
+{
+    "name": "machchhamondal-ptramean-frontend",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "next lint"
+    },
+    "dependencies": {
+        "next": "15.5.2",
+        "react": "19.2.0",
+        "react-dom": "19.2.0"
+    },
+    "devDependencies": {
+        "typescript": "5.6.2",
+        "@types/react": "18.2.21",
+        "@types/node": "20.6.0",
+        "eslint": "8.46.0",
+        "eslint-config-next": "15.5.2"
+    }
+}

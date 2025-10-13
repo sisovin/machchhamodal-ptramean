@@ -144,10 +144,10 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Finalize and integrate all SpecKits
 
-- [X] T037 Review all SpecKits for consistency and cross-references
-- [X] T038 Update quickstart.md with SpecKit usage examples
-- [X] T039 Validate all SpecKits against constitution principles
-- [X] T040 Final proofreading and formatting of spec.md
+- [x] T037 Review all SpecKits for consistency and cross-references
+- [x] T038 Update quickstart.md with SpecKit usage examples
+- [x] T039 Validate all SpecKits against constitution principles
+- [x] T040 Final proofreading and formatting of spec.md
 
 ## Dependencies
 
