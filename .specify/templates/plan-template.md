@@ -31,7 +31,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Security & Privacy: Must encrypt sensitive data with Argon2, validate inputs with Zod.
+- Performance & Scalability: Must use Prisma + PostgreSQL, Redis for caching.
+- User Experience: Must use Next.js, Tailwind, Shadcn/ui.
+- Data Integrity: Must use TypeScript strict.
+- Compliance: Must adhere to email regulations.
+- API Design: Must design role-aware REST APIs.
+- Mobile: Must support Kotlin Multiplatform.
+- Observability: Must implement logging, metrics, tracing.
 
 ## Project Structure
 

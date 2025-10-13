@@ -5,6 +5,7 @@ A comprehensive newsletter and lead magnet platform that turns subscribers into 
 ## 🚀 Features
 
 ### Core Platform
+
 - **Multi-audience subscriber management** - Organize and segment your audience effectively
 - **Drag-and-drop freebie builder** - Create lead magnets with live preview
 - **Public shop pages** - Custom username-based pages with SEO optimization
@@ -16,6 +17,7 @@ A comprehensive newsletter and lead magnet platform that turns subscribers into 
 - **Real-time notifications** - In-app and email alerts for key events
 
 ### Technical Highlights
+
 - **TypeScript strict mode** - Type-safe development across the entire codebase
 - **Next.js 15.5.2 (App Router)** - Modern React framework for optimal performance
 - **Prisma ORM** - Type-safe database access with PostgreSQL
@@ -29,6 +31,7 @@ A comprehensive newsletter and lead magnet platform that turns subscribers into 
 ## 🏗️ Architecture
 
 ### System Overview
+
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Next.js Web   │    │   Mobile Apps   │    │   PHP Landing   │
@@ -61,6 +64,7 @@ A comprehensive newsletter and lead magnet platform that turns subscribers into 
 ### Tech Stack
 
 #### Frontend & UI
+
 - **Framework**: Next.js 15.5.2 with App Router
 - **Language**: TypeScript (strict mode)
 - **UI Library**: React 19.2
@@ -69,6 +73,7 @@ A comprehensive newsletter and lead magnet platform that turns subscribers into 
 - **Forms**: Server Actions with Zod validation
 
 #### Backend & API
+
 - **Runtime**: Node.js (via Next.js)
 - **Database**: PostgreSQL
 - **ORM**: Prisma
@@ -78,16 +83,19 @@ A comprehensive newsletter and lead magnet platform that turns subscribers into 
 - **File Storage**: S3-compatible object storage
 
 #### Mobile
+
 - **Framework**: Kotlin Multiplatform
 - **Platforms**: Android (native), iOS (native)
 - **API Client**: Shared Kotlin code consuming REST APIs
 
 #### Marketing Site
+
 - **Language**: PHP v8.4.5 (native CLI)
 - **Purpose**: Fast, independent landing page
 - **Features**: Lead capture, A/B content, SEO optimization
 
 #### Development & Quality
+
 - **Testing**: Jest (JS/TS), JUnit (Kotlin), PHPUnit (PHP)
 - **Linting**: ESLint, Prettier
 - **CI/CD**: Automated pipelines with type checks and migrations
@@ -105,29 +113,34 @@ A comprehensive newsletter and lead magnet platform that turns subscribers into 
 ## 🚀 Quick Start
 
 ### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/sisovin/machchhamodal-ptramean.git
 cd machchhamodal-ptramean
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 npm install
 ```
 
 ### 3. Environment Setup
+
 ```bash
 cp .env.example .env.local
 # Edit .env.local with your database URL, Redis connection, etc.
 ```
 
 ### 4. Database Setup
+
 ```bash
 npx prisma generate
 npx prisma db push
 ```
 
 ### 5. Development Server
+
 ```bash
 npm run dev
 ```
@@ -135,6 +148,7 @@ npm run dev
 Visit `http://localhost:3000` to see the application.
 
 ### 6. Mobile Development
+
 ```bash
 # Android
 cd android
@@ -147,6 +161,7 @@ open MachchhamodalPtramean.xcworkspace
 ```
 
 ### 7. Landing Page
+
 ```bash
 cd landing
 php index.php
@@ -197,6 +212,7 @@ This project follows strict governance principles defined in `.specify/memory/co
 8. **Observability & Maintenance** - Logging, metrics, tracing
 
 ### Code Quality
+
 - **TypeScript Strict**: All code must pass strict type checking
 - **TDD Approach**: Tests written before implementation
 - **Code Reviews**: All PRs reviewed for constitutional compliance
@@ -204,6 +220,7 @@ This project follows strict governance principles defined in `.specify/memory/co
 - **Security**: Regular dependency updates and security audits
 
 ### Commit Convention
+
 ```
 type(scope): description
 
@@ -212,6 +229,7 @@ Scopes: web, mobile, api, landing, infra, etc.
 ```
 
 ### Branch Strategy
+
 - `main`: Production-ready code
 - `develop`: Integration branch
 - `feature/*`: Feature branches
@@ -220,21 +238,25 @@ Scopes: web, mobile, api, landing, infra, etc.
 ## 🧪 Testing
 
 ### Unit Tests
+
 ```bash
 npm run test:unit
 ```
 
 ### Integration Tests
+
 ```bash
 npm run test:integration
 ```
 
 ### E2E Tests
+
 ```bash
 npm run test:e2e
 ```
 
 ### Mobile Tests
+
 ```bash
 # Android
 ./gradlew test
@@ -246,17 +268,20 @@ xcodebuild test -scheme MachchhamodalPtramean
 ## 🚢 Deployment
 
 ### Web Application
+
 ```bash
 npm run build
 npm run start
 ```
 
 ### Database Migrations
+
 ```bash
 npx prisma migrate deploy
 ```
 
 ### Mobile Apps
+
 ```bash
 # Android
 ./gradlew assembleRelease
@@ -266,6 +291,7 @@ xcodebuild -scheme MachchhamodalPtramean archive
 ```
 
 ### Landing Page
+
 Deploy PHP files to web server with appropriate configuration.
 
 ## 📊 Monitoring & Observability
@@ -287,7 +313,9 @@ Deploy PHP files to web server with appropriate configuration.
 7. Push and create a Pull Request
 
 ### SpecKit Development
+
 All features must follow the generated SpecKits:
+
 - **Security SpecKit**: For authentication and data protection
 - **Performance SpecKit**: For database and caching optimization
 - **UX SpecKit**: For user interface and experience
@@ -310,32 +338,38 @@ This project is proprietary. See LICENSE file for details.
 ## 🗺️ Roadmap
 
 ### Phase 1: Foundation (Current)
+
 - ✅ Constitutional governance established
 - ✅ Tech stack selected and configured
 - 🔄 Authentication and user management
 - 🔄 Basic dashboard and navigation
 
 ### Phase 2: Builder & Shop
+
 - 🔄 Freebie drag-and-drop builder
 - 🔄 Public shop pages with SEO
 - 🔄 File upload and management
 
 ### Phase 3: Campaigns
+
 - 🔄 Email composer with templates
 - 🔄 Campaign scheduling and tracking
 - 🔄 A/B testing capabilities
 
 ### Phase 4: Advanced Features
+
 - 🔄 Audience segmentation and imports
 - 🔄 Advanced analytics and reporting
 - 🔄 API endpoints and integrations
 
 ### Phase 5: Mobile & Scale
+
 - 🔄 Kotlin Multiplatform apps
 - 🔄 Performance optimization
 - 🔄 Enterprise features
 
 ### Phase 6: Polish & Launch
+
 - 🔄 Comprehensive testing
 - 🔄 Documentation completion
 - 🔄 Production deployment
