@@ -7,11 +7,23 @@ interface ImportSubscribersPageProps {
   params: { id: string; audienceId: string }
 }
 
+interface ImportResult {
+  subscribers?: Array<{ email: string; name?: string }>
+  error?: string
+  message?: string
+  results?: Array<{
+    email: string
+    status: 'created' | 'updated' | 'error'
+    id?: string
+    error?: string
+  }>
+}
+
 export default function ImportSubscribersPage({ params }: ImportSubscribersPageProps) {
   const [file, setFile] = useState<File | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [results, setResults] = useState<any>(null)
+  const [results, setResults] = useState<ImportResult | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
 
@@ -42,7 +54,11 @@ export default function ImportSubscribersPage({ params }: ImportSubscribersPageP
 
     return lines.slice(1).map(line => {
       const values = line.split(',').map(v => v.trim().replace(/^"|"$/g, ''))
-      const subscriber: any = {
+      const subscriber: {
+        email: string
+        name?: string
+        tags?: string[]
+      } = {
         email: values[emailIndex]?.toLowerCase().trim(),
       }
 
@@ -84,7 +100,7 @@ export default function ImportSubscribersPage({ params }: ImportSubscribersPageP
         }),
       })
 
-      const data = await response.json()
+      const data = await response.json() as { subscribers?: Array<{ email: string; name?: string }>; error?: string }
 
       if (!response.ok) {
         throw new Error(data.error || 'Import failed')
@@ -176,9 +192,9 @@ export default function ImportSubscribersPage({ params }: ImportSubscribersPageP
                   <h3 className="text-sm font-medium text-green-800 mb-2">Import Complete</h3>
                   <p className="text-sm text-green-700">{results.message}</p>
                   <div className="mt-2 text-xs text-green-600">
-                    <p>Created: {results.results.filter((r: any) => r.status === 'created').length}</p>
-                    <p>Updated: {results.results.filter((r: any) => r.status === 'updated').length}</p>
-                    <p>Errors: {results.results.filter((r: any) => r.status === 'error').length}</p>
+                    <p>Created: {results.results?.filter((r) => r.status === 'created').length || 0}</p>
+                    <p>Updated: {results.results?.filter((r) => r.status === 'updated').length || 0}</p>
+                    <p>Errors: {results.results?.filter((r) => r.status === 'error').length || 0}</p>
                   </div>
                   <button
                     onClick={() => router.push(`/workspace/${params.id}/audiences/${params.audienceId}`)}

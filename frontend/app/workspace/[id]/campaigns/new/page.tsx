@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import CampaignScheduling from '@/components/CampaignScheduling'
 
@@ -21,29 +21,26 @@ export default function CreateCampaignPage({ params }: CreateCampaignPageProps) 
     const [audienceId, setAudienceId] = useState('')
     const [audiences, setAudiences] = useState<Audience[]>([])
     const [loading, setLoading] = useState(false)
-    const [fetchingAudiences, setFetchingAudiences] = useState(true)
     const [error, setError] = useState('')
     const [scheduledAt, setScheduledAt] = useState('')
     const [timezone, setTimezone] = useState('UTC')
     const router = useRouter()
 
-    useEffect(() => {
-        fetchAudiences()
-    }, [])
-
-    const fetchAudiences = async () => {
+    const fetchAudiences = useCallback(async () => {
         try {
             const response = await fetch(`/workspace/${params.id}/audiences`)
             if (response.ok) {
                 const data = await response.json()
                 setAudiences(data.audiences || [])
             }
-        } catch (error) {
-            console.error('Failed to fetch audiences:', error)
-        } finally {
-            setFetchingAudiences(false)
+        } catch (err) {
+            console.error('Failed to fetch audiences:', err)
         }
-    }
+    }, [params.id])
+
+    useEffect(() => {
+        fetchAudiences()
+    }, [fetchAudiences])
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -136,25 +133,21 @@ export default function CreateCampaignPage({ params }: CreateCampaignPageProps) 
                                                 Target Audience
                                             </label>
                                             <div className="mt-1">
-                                                {fetchingAudiences ? (
-                                                    <div className="text-sm text-gray-500">Loading audiences...</div>
-                                                ) : (
-                                                    <select
-                                                        id="audience"
-                                                        name="audience"
-                                                        required
-                                                        value={audienceId}
-                                                        onChange={(e) => setAudienceId(e.target.value)}
-                                                        className="shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                                                    >
-                                                        <option value="">Select an audience</option>
-                                                        {audiences.map((audience) => (
-                                                            <option key={audience.id} value={audience.id}>
-                                                                {audience.name} ({audience._count.subscribers} subscribers)
-                                                            </option>
-                                                        ))}
-                                                    </select>
-                                                )}
+                                                <select
+                                                    id="audience"
+                                                    name="audience"
+                                                    required
+                                                    value={audienceId}
+                                                    onChange={(e) => setAudienceId(e.target.value)}
+                                                    className="shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md"
+                                                >
+                                                    <option value="">Select an audience</option>
+                                                    {audiences.map((audience) => (
+                                                        <option key={audience.id} value={audience.id}>
+                                                            {audience.name} ({audience._count.subscribers} subscribers)
+                                                        </option>
+                                                    ))}
+                                                </select>
                                             </div>
                                         </div>
 
@@ -221,7 +214,7 @@ export default function CreateCampaignPage({ params }: CreateCampaignPageProps) 
                                         </button>
                                         <button
                                             type="submit"
-                                            disabled={loading || fetchingAudiences}
+                                            disabled={loading}
                                             className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
                                         >
                                             {loading ? 'Creating...' : 'Create Campaign'}

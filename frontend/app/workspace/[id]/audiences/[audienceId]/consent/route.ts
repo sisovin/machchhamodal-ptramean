@@ -73,8 +73,7 @@ export async function POST(
 
 // Public endpoint for double opt-in confirmation (no auth required)
 export async function PUT(
-    request: NextRequest,
-    { params }: { params: { id: string; audienceId: string } }
+    request: NextRequest
 ) {
     try {
         const body = await request.json()

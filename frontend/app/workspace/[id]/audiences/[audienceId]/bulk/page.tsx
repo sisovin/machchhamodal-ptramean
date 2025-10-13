@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 
 interface BulkOperationsPageProps {
@@ -19,17 +19,12 @@ interface Subscriber {
 export default function BulkOperationsPage({ params }: BulkOperationsPageProps) {
     const [subscribers, setSubscribers] = useState<Subscriber[]>([])
     const [selectedSubscribers, setSelectedSubscribers] = useState<Set<string>>(new Set())
-    const [loading, setLoading] = useState(true)
     const [operation, setOperation] = useState('')
     const [operationData, setOperationData] = useState('')
     const [processing, setProcessing] = useState(false)
     const router = useRouter()
 
-    useEffect(() => {
-        fetchSubscribers()
-    }, [])
-
-    const fetchSubscribers = async () => {
+    const fetchSubscribers = useCallback(async () => {
         try {
             const response = await fetch(`/workspace/${params.id}/audiences/${params.audienceId}`)
             if (response.ok) {
@@ -38,10 +33,12 @@ export default function BulkOperationsPage({ params }: BulkOperationsPageProps) 
             }
         } catch (error) {
             console.error('Failed to fetch subscribers:', error)
-        } finally {
-            setLoading(false)
         }
-    }
+    }, [params.id, params.audienceId])
+
+    useEffect(() => {
+        fetchSubscribers()
+    }, [fetchSubscribers])
 
     const handleSelectAll = (checked: boolean) => {
         if (checked) {
@@ -99,17 +96,6 @@ export default function BulkOperationsPage({ params }: BulkOperationsPageProps) 
         } finally {
             setProcessing(false)
         }
-    }
-
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-                <div className="text-center">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-                    <p className="mt-4 text-gray-600">Loading subscribers...</p>
-                </div>
-            </div>
-        )
     }
 
     return (
@@ -220,10 +206,10 @@ export default function BulkOperationsPage({ params }: BulkOperationsPageProps) 
                                                             {subscriber.email}
                                                         </p>
                                                         <span className={`ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${subscriber.consentStatus === 'confirmed'
-                                                                ? 'bg-green-100 text-green-800'
-                                                                : subscriber.consentStatus === 'pending'
-                                                                    ? 'bg-yellow-100 text-yellow-800'
-                                                                    : 'bg-red-100 text-red-800'
+                                                            ? 'bg-green-100 text-green-800'
+                                                            : subscriber.consentStatus === 'pending'
+                                                                ? 'bg-yellow-100 text-yellow-800'
+                                                                : 'bg-red-100 text-red-800'
                                                             }`}>
                                                             {subscriber.consentStatus}
                                                         </span>

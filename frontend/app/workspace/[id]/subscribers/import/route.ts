@@ -11,7 +11,7 @@ interface ImportSubscribersRequest {
         email: string
         name?: string
         tags?: string[]
-        customFields?: Record<string, any>
+        customFields?: Record<string, string | number | boolean>
     }>
 }
 
@@ -85,7 +85,7 @@ export async function POST(
                         data: {
                             name: subscriber.name || existing.name,
                             tags: [...new Set([...(existing.tags || []), ...(subscriber.tags || [])])],
-                            customFields: { ...(existing.customFields as any || {}), ...(subscriber.customFields || {}) },
+                            customFields: { ...(existing.customFields as Record<string, string | number | boolean> || {}), ...(subscriber.customFields || {}) },
                             audienceId: body.audienceId, // Move to this audience
                         },
                     })
@@ -103,7 +103,7 @@ export async function POST(
                     })
                     results.push({ email: subscriber.email, status: 'created', id: created.id })
                 }
-            } catch (error) {
+            } catch {
                 results.push({ email: subscriber.email, status: 'error', error: 'Failed to import' })
             }
         }

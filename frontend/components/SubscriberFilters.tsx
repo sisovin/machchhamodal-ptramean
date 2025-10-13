@@ -32,7 +32,7 @@ export default function SubscriberFilters({ subscribers, onFilteredSubscribersCh
 
     // Filter and sort subscribers
     const filteredSubscribers = useMemo(() => {
-        let filtered = subscribers.filter(subscriber => {
+        const filtered = subscribers.filter(subscriber => {
             // Search filter
             if (searchTerm) {
                 const searchLower = searchTerm.toLowerCase()
@@ -58,7 +58,7 @@ export default function SubscriberFilters({ subscribers, onFilteredSubscribersCh
 
         // Sort
         filtered.sort((a, b) => {
-            let aValue: any, bValue: any
+            let aValue: string | number, bValue: string | number
 
             switch (sortBy) {
                 case 'email':
@@ -74,7 +74,8 @@ export default function SubscriberFilters({ subscribers, onFilteredSubscribersCh
                     bValue = new Date(b.createdAt).getTime()
                     break
                 default:
-                    return 0
+                    aValue = a.email.toLowerCase()
+                    bValue = b.email.toLowerCase()
             }
 
             if (aValue < bValue) return sortOrder === 'asc' ? -1 : 1

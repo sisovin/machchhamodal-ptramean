@@ -59,12 +59,9 @@ export default async function CampaignDetailPage({ params }: CampaignDetailPageP
     // Calculate analytics
     const totalDeliveries = campaign.deliveries.length
     const sent = campaign.deliveries.filter(d => d.status === 'sent' || d.status === 'delivered').length
-    const delivered = campaign.deliveries.filter(d => d.status === 'delivered').length
     const opened = campaign.deliveries.filter(d => d.openedAt).length
     const clicked = campaign.deliveries.filter(d => d.clickedAt).length
     const bounced = campaign.deliveries.filter(d => d.status === 'bounced').length
-    const unsubscribed = campaign.deliveries.filter(d => d.status === 'unsubscribed').length
-    const complained = campaign.deliveries.filter(d => d.status === 'complained').length
 
     const openRate = sent > 0 ? ((opened / sent) * 100).toFixed(1) : '0.0'
     const clickRate = sent > 0 ? ((clicked / sent) * 100).toFixed(1) : '0.0'
@@ -105,12 +102,12 @@ export default async function CampaignDetailPage({ params }: CampaignDetailPageP
                             <p className="mt-1 text-sm text-gray-600">Subject: {campaign.subject}</p>
                             <div className="mt-2 flex items-center space-x-4">
                                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${campaign.status === 'sent'
-                                        ? 'bg-green-100 text-green-800'
-                                        : campaign.status === 'sending'
-                                            ? 'bg-blue-100 text-blue-800'
-                                            : campaign.status === 'scheduled'
-                                                ? 'bg-yellow-100 text-yellow-800'
-                                                : 'bg-gray-100 text-gray-800'
+                                    ? 'bg-green-100 text-green-800'
+                                    : campaign.status === 'sending'
+                                        ? 'bg-blue-100 text-blue-800'
+                                        : campaign.status === 'scheduled'
+                                            ? 'bg-yellow-100 text-yellow-800'
+                                            : 'bg-gray-100 text-gray-800'
                                     }`}>
                                     {campaign.status}
                                 </span>
@@ -276,14 +273,14 @@ export default async function CampaignDetailPage({ params }: CampaignDetailPageP
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap">
                                                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${delivery.status === 'delivered'
-                                                            ? 'bg-green-100 text-green-800'
-                                                            : delivery.status === 'opened'
-                                                                ? 'bg-blue-100 text-blue-800'
-                                                                : delivery.status === 'clicked'
-                                                                    ? 'bg-purple-100 text-purple-800'
-                                                                    : delivery.status === 'bounced'
-                                                                        ? 'bg-red-100 text-red-800'
-                                                                        : 'bg-gray-100 text-gray-800'
+                                                        ? 'bg-green-100 text-green-800'
+                                                        : delivery.status === 'opened'
+                                                            ? 'bg-blue-100 text-blue-800'
+                                                            : delivery.status === 'clicked'
+                                                                ? 'bg-purple-100 text-purple-800'
+                                                                : delivery.status === 'bounced'
+                                                                    ? 'bg-red-100 text-red-800'
+                                                                    : 'bg-gray-100 text-gray-800'
                                                         }`}>
                                                         {delivery.status}
                                                     </span>
