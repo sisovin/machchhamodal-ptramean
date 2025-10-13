@@ -2,6 +2,7 @@ import { getUserFromToken } from '@/lib/auth'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { PrismaClient } from '@prisma/client'
+import Link from 'next/link'
 
 const prisma = new PrismaClient()
 
@@ -93,6 +94,14 @@ export default async function WorkspacePage({ params }: WorkspacePageProps) {
                                             </dd>
                                         </dl>
                                     </div>
+                                </div>
+                                <div className="mt-4">
+                                    <Link
+                                        href={`/workspace/${params.id}/audiences`}
+                                        className="text-sm text-blue-600 hover:text-blue-500"
+                                    >
+                                        Manage audiences &rarr;
+                                    </Link>
                                 </div>
                             </div>
                         </div>
