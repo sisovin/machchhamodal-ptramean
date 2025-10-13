@@ -112,7 +112,7 @@ export default async function WorkspacePage({ params }: WorkspacePageProps) {
                                 <div className="flex items-center">
                                     <div className="flex-shrink-0">
                                         <svg className="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                                         </svg>
                                     </div>
                                     <div className="ml-5 w-0 flex-1">
@@ -125,6 +125,14 @@ export default async function WorkspacePage({ params }: WorkspacePageProps) {
                                             </dd>
                                         </dl>
                                     </div>
+                                </div>
+                                <div className="mt-4">
+                                    <Link
+                                        href={`/workspace/${params.id}/campaigns`}
+                                        className="text-sm text-blue-600 hover:text-blue-500"
+                                    >
+                                        Manage campaigns &rarr;
+                                    </Link>
                                 </div>
                             </div>
                         </div>
