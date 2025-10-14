@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import { useIsMobile } from '@/hooks/use-mobile'
 import Header from './Header'
@@ -9,7 +11,7 @@ interface ResponsiveLayoutProps {
     className?: string
     showHeader?: boolean
     showFooter?: boolean
-    maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'
+    maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '7xl' | 'full'
 }
 
 const ResponsiveLayout: React.FC<ResponsiveLayoutProps> = ({
