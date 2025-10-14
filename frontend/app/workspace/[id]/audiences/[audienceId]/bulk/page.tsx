@@ -26,7 +26,7 @@ export default function BulkOperationsPage({ params }: BulkOperationsPageProps) 
 
     const fetchSubscribers = useCallback(async () => {
         try {
-            const response = await fetch(`/workspace/${params.id}/audiences/${params.audienceId}`)
+            const response = await fetch(`/api/workspaces/${params.id}/audiences/${params.audienceId}`)
             if (response.ok) {
                 const data = await response.json()
                 setSubscribers(data.audience?.subscribers || [])

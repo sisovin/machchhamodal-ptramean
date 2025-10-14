@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import './styles/globals.css'
+import '../styles/globals.css'
+import ResponsiveLayout from '@/components/layout/Responsive'
 
 export const metadata: Metadata = {
     title: 'Machchhamodal Ptramean',
@@ -13,7 +14,11 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en">
-            <body>{children}</body>
+            <body>
+                <ResponsiveLayout>
+                    {children}
+                </ResponsiveLayout>
+            </body>
         </html>
     )
 }

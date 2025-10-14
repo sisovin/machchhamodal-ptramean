@@ -40,7 +40,17 @@ export default async function WorkspaceAudiencesPage({ params }: WorkspaceAudien
     const workspace = membership.workspace
 
     // Get audiences for this workspace
-    const audiences = await prisma.audience.findMany({
+    interface Audience {
+        id: string
+        name: string
+        tags: string[]
+        createdAt: Date
+        _count: {
+            subscribers: number
+        }
+    }
+
+    const audiences: Audience[] = await prisma.audience.findMany({
         where: { workspaceId: params.id },
         include: {
             _count: {

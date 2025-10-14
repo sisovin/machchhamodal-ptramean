@@ -23,7 +23,7 @@ export default function AddSubscriberPage({ params }: AddSubscriberPageProps) {
     setSuccess('')
 
     try {
-      const response = await fetch(`/workspace/${params.id}/subscribers/import`, {
+      const response = await fetch(`/api/workspaces/${params.id}/subscribers/import`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

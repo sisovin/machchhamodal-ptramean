@@ -20,7 +20,7 @@ export default function CreateAudiencePage({ params }: CreateAudiencePageProps) 
         setError('')
 
         try {
-            const response = await fetch(`/workspace/${params.id}/audiences`, {
+            const response = await fetch(`/api/workspaces/${params.id}/audiences`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

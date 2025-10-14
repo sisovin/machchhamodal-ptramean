@@ -28,7 +28,7 @@ export default function CreateCampaignPage({ params }: CreateCampaignPageProps) 
 
     const fetchAudiences = useCallback(async () => {
         try {
-            const response = await fetch(`/workspace/${params.id}/audiences`)
+            const response = await fetch(`/api/workspaces/${params.id}/audiences`)
             if (response.ok) {
                 const data = await response.json()
                 setAudiences(data.audiences || [])
@@ -48,7 +48,7 @@ export default function CreateCampaignPage({ params }: CreateCampaignPageProps) 
         setError('')
 
         try {
-            const response = await fetch(`/workspace/${params.id}/campaigns`, {
+            const response = await fetch(`/api/workspaces/${params.id}/campaigns`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

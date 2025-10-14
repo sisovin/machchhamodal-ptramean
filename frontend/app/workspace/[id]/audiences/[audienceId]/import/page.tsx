@@ -89,7 +89,7 @@ export default function ImportSubscribersPage({ params }: ImportSubscribersPageP
         throw new Error('No valid subscribers found in CSV')
       }
 
-      const response = await fetch(`/workspace/${params.id}/subscribers/import`, {
+      const response = await fetch(`/api/workspaces/${params.id}/subscribers/import`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
