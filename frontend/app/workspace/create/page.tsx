@@ -97,7 +97,8 @@ export default async function CreateWorkspacePage({
     }
 
     // Get error from URL params (for backward compatibility)
-    const error = typeof searchParams.error === 'string' ? searchParams.error : null
+    const params = await searchParams
+    const error = typeof params.error === 'string' ? params.error : null
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
