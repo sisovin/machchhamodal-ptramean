@@ -1,174 +1,60 @@
-import React from 'react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { 
-  CheckCircle2, 
-  XCircle, 
-  HelpCircle,
+import { getUserFromToken } from '@/lib/auth'
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  CardFooter
+} from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import {
   Rocket,
-  Zap,
   Crown,
   Building2,
-  Shield,
-  Users,
-  Mail,
-  Download,
-  BarChart3,
-  Globe,
-  Clock,
-  Server
-} from 'lucide-react';
+  Server,
+  Zap,
+  CheckCircle2,
+  XCircle,
+  HelpCircle
+} from 'lucide-react'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Separator } from '@/components/ui/separator'
+import { PrismaClient } from '@prisma/client'
 
-const PricingPage = () => {
-  const plans = [
-    {
-      id: 'creator',
-      name: 'Creator',
-      description: 'Perfect for individual creators starting their audience journey',
-      price: '$0',
-      billing: 'Forever free',
-      popular: false,
-      featured: false,
-      cta: 'Get Started Free',
-      href: '/register?plan=creator',
-      features: [
-        { text: '1,000 subscribers', included: true },
-        { text: '5 Freebies', included: true },
-        { text: '1 Public Shop', included: true },
-        { text: 'Basic Analytics', included: true },
-        { text: 'Drag & Drop Builder', included: true },
-        { text: 'Email Support', included: true },
-        { text: 'A/B Testing', included: false },
-        { text: 'Advanced Segments', included: false },
-        { text: 'API Access', included: false },
-        { text: 'Team Members', included: false },
-      ],
-      icon: Rocket,
-      gradient: 'from-blue-500 to-blue-600'
-    },
-    {
-      id: 'pro',
-      name: 'Pro',
-      description: 'For growing creators who need advanced features and scaling',
-      price: '$29',
-      billing: 'per month',
-      popular: true,
-      featured: true,
-      cta: 'Start Pro Trial',
-      href: '/register?plan=pro',
-      features: [
-        { text: '10,000 subscribers', included: true },
-        { text: 'Unlimited Freebies', included: true },
-        { text: '3 Public Shops', included: true },
-        { text: 'Advanced Analytics', included: true },
-        { text: 'A/B Testing', included: true },
-        { text: 'Advanced Segments', included: true },
-        { text: 'Priority Support', included: true },
-        { text: 'Custom Domains', included: true },
-        { text: 'Basic API Access', included: true },
-        { text: '3 Team Members', included: true },
-      ],
-      icon: Crown,
-      gradient: 'from-purple-500 to-pink-600'
-    },
-    {
-      id: 'business',
-      name: 'Business',
-      description: 'For established businesses and agencies managing multiple brands',
-      price: '$99',
-      billing: 'per month',
-      popular: false,
-      featured: false,
-      cta: 'Start Business Trial',
-      href: '/register?plan=business',
-      features: [
-        { text: '50,000 subscribers', included: true },
-        { text: 'Unlimited Freebies', included: true },
-        { text: '10 Public Shops', included: true },
-        { text: 'Real-time Analytics', included: true },
-        { text: 'Advanced A/B Testing', included: true },
-        { text: 'Smart Segments', included: true },
-        { text: 'Dedicated Support', included: true },
-        { text: 'White-label Options', included: true },
-        { text: 'Full API Access', included: true },
-        { text: '10 Team Members', included: true },
-      ],
-      icon: Building2,
-      gradient: 'from-orange-500 to-red-600'
-    },
-    {
-      id: 'enterprise',
-      name: 'Enterprise',
-      description: 'For large organizations with custom requirements and scale',
-      price: 'Custom',
-      billing: 'tailored pricing',
-      popular: false,
-      featured: false,
-      cta: 'Contact Sales',
-      href: '/contact?plan=enterprise',
-      features: [
-        { text: 'Unlimited subscribers', included: true },
-        { text: 'Unlimited Freebies', included: true },
-        { text: 'Unlimited Shops', included: true },
-        { text: 'Custom Analytics', included: true },
-        { text: 'Enterprise A/B Testing', included: true },
-        { text: 'AI-powered Segments', included: true },
-        { text: '24/7 Phone Support', included: true },
-        { text: 'Full White-label', included: true },
-        { text: 'Advanced API', included: true },
-        { text: 'Unlimited Team Members', included: true },
-      ],
-      icon: Server,
-      gradient: 'from-gray-600 to-gray-800'
-    }
-  ];
+const prisma = new PrismaClient()
 
-  const features = [
-    {
-      category: 'Freebie Builder',
-      items: [
-        { name: 'Drag & Drop Editor', allPlans: true },
-        { name: 'Live Preview', allPlans: true },
-        { name: 'Template Library', allPlans: true },
-        { name: 'Version History', pro: true },
-        { name: 'Collaborative Editing', business: true },
-      ]
+export default async function PricingPage() {
+  // Fetch pricing plans from database
+  const plans = await prisma.pricingPlan.findMany({
+    where: { isActive: true },
+    include: {
+      features: {
+        orderBy: { sortOrder: 'asc' }
+      }
     },
-    {
-      category: 'Shop Pages',
-      items: [
-        { name: 'Custom Domain', pro: true },
-        { name: 'SEO Optimization', allPlans: true },
-        { name: 'Analytics Integration', allPlans: true },
-        { name: 'Multiple Shop Pages', pro: true },
-        { name: 'White-label Shops', business: true },
-      ]
-    },
-    {
-      category: 'Newsletters',
-      items: [
-        { name: 'Email Sending', allPlans: true },
-        { name: 'A/B Testing', pro: true },
-        { name: 'Automation Workflows', pro: true },
-        { name: 'Advanced Scheduling', business: true },
-        { name: 'Deliverability Optimization', business: true },
-      ]
-    },
-    {
-      category: 'Security & Compliance',
-      items: [
-        { name: 'SSL Encryption', allPlans: true },
-        { name: 'GDPR Compliance', allPlans: true },
-        { name: 'SOC 2 Type II', business: true },
-        { name: 'Custom Security Policies', enterprise: true },
-        { name: 'Dedicated Security Team', enterprise: true },
-      ]
-    }
-  ];
+    orderBy: { sortOrder: 'asc' }
+  })
+
+  // Map plan names to icons
+  const planIcons = {
+    creator: Rocket,
+    pro: Crown,
+    business: Building2,
+    enterprise: Server,
+  }
+
+  // Map plan names to gradients
+  const planGradients = {
+    creator: 'from-blue-500 to-blue-600',
+    pro: 'from-purple-500 to-pink-600',
+    business: 'from-orange-500 to-red-600',
+    enterprise: 'from-gray-600 to-gray-800',
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
@@ -180,12 +66,12 @@ const PricingPage = () => {
               <Zap className="w-4 h-4 mr-2" />
               No credit card required to start
             </Badge>
-            
+
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
               Simple Pricing,
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600"> Powerful Features</span>
             </h1>
-            
+
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
               Start free, scale as you grow. Everything you need to build and engage your audience.
             </p>
@@ -210,31 +96,32 @@ const PricingPage = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {plans.map((plan) => {
-            const IconComponent = plan.icon;
+            const IconComponent = planIcons[plan.name as keyof typeof planIcons] || Rocket
+            const gradient = planGradients[plan.name as keyof typeof planGradients] || 'from-blue-500 to-blue-600'
+
             return (
-              <Card 
-                key={plan.id} 
-                className={`relative ${
-                  plan.featured 
-                    ? 'border-primary shadow-xl scale-105' 
-                    : 'border-muted-foreground/20'
-                } transition-all duration-300 hover:shadow-2xl`}
+              <Card
+                key={plan.id}
+                className={`relative ${plan.isPopular
+                  ? 'border-primary shadow-xl scale-105'
+                  : 'border-muted-foreground/20'
+                  } transition-all duration-300 hover:shadow-2xl`}
               >
-                {plan.popular && (
+                {plan.isPopular && (
                   <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
                     <Badge className="bg-gradient-to-r from-purple-500 to-pink-600">
                       Most Popular
                     </Badge>
                   </div>
                 )}
-                
+
                 <CardHeader className="text-center pb-4">
                   <div className="flex justify-center mb-4">
-                    <div className={`w-12 h-12 bg-gradient-to-r ${plan.gradient} rounded-lg flex items-center justify-center`}>
+                    <div className={`w-12 h-12 bg-gradient-to-r ${gradient} rounded-lg flex items-center justify-center`}>
                       <IconComponent className="w-6 h-6 text-white" />
                     </div>
                   </div>
-                  <CardTitle className="text-2xl">{plan.name}</CardTitle>
+                  <CardTitle className="text-2xl">{plan.displayName}</CardTitle>
                   <CardDescription>{plan.description}</CardDescription>
                 </CardHeader>
 
@@ -242,13 +129,15 @@ const PricingPage = () => {
                   {/* Pricing */}
                   <div className="text-center">
                     <div className="flex items-baseline justify-center gap-1">
-                      <span className="text-4xl font-bold">{plan.price}</span>
-                      {plan.billing !== 'Forever free' && (
-                        <span className="text-muted-foreground">/{plan.billing}</span>
+                      <span className="text-4xl font-bold">
+                        {plan.price === 0 ? 'Free' : `$${plan.price}`}
+                      </span>
+                      {plan.price > 0 && (
+                        <span className="text-muted-foreground">/{plan.billingInterval}</span>
                       )}
                     </div>
-                    {plan.billing === 'Forever free' && (
-                      <p className="text-sm text-muted-foreground mt-1">{plan.billing}</p>
+                    {plan.price === 0 && (
+                      <p className="text-sm text-muted-foreground mt-1">Forever free</p>
                     )}
                   </div>
 
@@ -256,40 +145,35 @@ const PricingPage = () => {
 
                   {/* Features */}
                   <div className="space-y-3">
-                    {plan.features.map((feature, index) => (
-                      <div key={index} className="flex items-center space-x-3">
-                        {feature.included ? (
+                    {plan.features.map((feature) => (
+                      <div key={feature.id} className="flex items-center space-x-3">
+                        {feature.isIncluded ? (
                           <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0" />
                         ) : (
                           <XCircle className="h-5 w-5 text-muted-foreground/50 flex-shrink-0" />
                         )}
-                        <span className={`text-sm ${
-                          feature.included ? 'text-foreground' : 'text-muted-foreground/60 line-through'
-                        }`}>
-                          {feature.text}
-                        </span>
+                        <span className="text-sm">{feature.name}</span>
                       </div>
                     ))}
                   </div>
                 </CardContent>
 
                 <CardFooter>
-                  <Button 
+                  <Button
                     asChild
-                    className={`w-full ${
-                      plan.featured 
-                        ? 'bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700' 
-                        : 'bg-primary hover:bg-primary/90'
-                    }`}
+                    className={`w-full ${plan.isPopular
+                      ? 'bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700'
+                      : 'bg-primary hover:bg-primary/90'
+                      }`}
                     size="lg"
                   >
-                    <Link href={plan.href}>
-                      {plan.cta}
+                    <Link href={`/register?plan=${plan.name}`}>
+                      {plan.price === 0 ? 'Get Started Free' : `Start ${plan.displayName} Trial`}
                     </Link>
                   </Button>
                 </CardFooter>
               </Card>
-            );
+            )
           })}
         </div>
       </div>
@@ -303,44 +187,40 @@ const PricingPage = () => {
           </p>
         </div>
 
-        <div className="bg-card rounded-lg border shadow-sm">
-          {features.map((category, categoryIndex) => (
-            <div key={categoryIndex}>
-              <div className="px-6 py-4 bg-muted/50">
-                <h3 className="font-semibold text-lg">{category.category}</h3>
-              </div>
-              <div className="divide-y">
-                {category.items.map((item, itemIndex) => (
-                  <div key={itemIndex} className="grid grid-cols-5 items-center px-6 py-4 hover:bg-muted/30 transition-colors">
-                    <div className="col-span-2">
-                      <span className="text-sm font-medium">{item.name}</span>
-                    </div>
-                    <div className="text-center">
-                      {item.allPlans ? (
-                        <CheckCircle2 className="h-5 w-5 text-green-500 mx-auto" />
-                      ) : (
-                        <XCircle className="h-5 w-5 text-muted-foreground/50 mx-auto" />
-                      )}
-                    </div>
-                    <div className="text-center">
-                      {item.pro || item.allPlans ? (
-                        <CheckCircle2 className="h-5 w-5 text-green-500 mx-auto" />
-                      ) : (
-                        <XCircle className="h-5 w-5 text-muted-foreground/50 mx-auto" />
-                      )}
-                    </div>
-                    <div className="text-center">
-                      {item.business || item.pro || item.allPlans ? (
-                        <CheckCircle2 className="h-5 w-5 text-green-500 mx-auto" />
-                      ) : (
-                        <XCircle className="h-5 w-5 text-muted-foreground/50 mx-auto" />
-                      )}
-                    </div>
-                  </div>
+        <div className="bg-card rounded-lg border shadow-sm overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b">
+                  <th className="text-left p-4 font-semibold">Features</th>
+                  {plans.map((plan) => (
+                    <th key={plan.id} className="text-center p-4 font-semibold min-w-[120px]">
+                      {plan.displayName}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {plans[0]?.features.map((feature, index) => (
+                  <tr key={feature.id} className="border-b">
+                    <td className="p-4 font-medium">{feature.name}</td>
+                    {plans.map((plan) => {
+                      const planFeature = plan.features[index]
+                      return (
+                        <td key={plan.id} className="text-center p-4">
+                          {planFeature?.isIncluded ? (
+                            <CheckCircle2 className="h-5 w-5 text-green-500 mx-auto" />
+                          ) : (
+                            <XCircle className="h-5 w-5 text-muted-foreground/50 mx-auto" />
+                          )}
+                        </td>
+                      )
+                    })}
+                  </tr>
                 ))}
-              </div>
-            </div>
-          ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -406,7 +286,5 @@ const PricingPage = () => {
         </div>
       </div>
     </div>
-  );
-};
-
-export default PricingPage;
+  )
+}

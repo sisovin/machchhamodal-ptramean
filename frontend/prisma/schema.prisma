@@ -24,6 +24,7 @@ model User {
   workspaces WorkspaceMember[]
   audiences   Audience[]
   templates   Template[]
+  subscriptions UserSubscription[]
 
   @@map("users")
 }
@@ -149,4 +150,62 @@ model Template {
   workspace   Workspace @relation(fields: [workspaceId], references: [id])
 
   @@map("templates")
+}
+
+model PricingPlan {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  displayName String
+  description String?
+  price       Float
+  currency    String   @default("USD")
+  billingInterval String @default("month") // month, year
+  trialDays   Int      @default(0)
+  isPopular   Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  features    PlanFeature[]
+  subscriptions UserSubscription[]
+
+  @@map("pricing_plans")
+}
+
+model PlanFeature {
+  id          String   @id @default(cuid())
+  planId      String
+  name        String
+  description String?
+  value       String?  // For features with limits (e.g., "10000" for subscribers)
+  isIncluded  Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  plan        PricingPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@map("plan_features")
+}
+
+model UserSubscription {
+  id          String   @id @default(cuid())
+  userId      String
+  planId      String
+  status      String   @default("active") // active, cancelled, expired, past_due
+  currentPeriodStart DateTime @default(now())
+  currentPeriodEnd   DateTime?
+  trialEnd           DateTime?
+  cancelAtPeriodEnd  Boolean  @default(false)
+  stripeSubscriptionId String?
+  stripeCustomerId   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan        PricingPlan  @relation(fields: [planId], references: [id])
+
+  @@unique([userId, planId])
+  @@map("user_subscriptions")
 }
