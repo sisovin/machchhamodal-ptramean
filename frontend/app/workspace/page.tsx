@@ -14,7 +14,8 @@ import {
     BarChart3,
     Settings,
     Calendar,
-    ArrowRight
+    ArrowRight,
+    Zap
 } from 'lucide-react'
 
 const prisma = new PrismaClient()
@@ -58,6 +59,18 @@ export default async function WorkspacePage() {
         orderBy: { createdAt: 'desc' }
     })
 
+    // Check workspace limits based on plan
+    const planLimits = {
+        free: 1,
+        pro: 5,
+        enterprise: 50
+    }
+
+    const userPlan = workspaces.length > 0 ? workspaces[0].plan : 'free'
+    const currentWorkspaceCount = workspaces.length
+    const maxWorkspaces = planLimits[userPlan as keyof typeof planLimits] || 1
+    const canCreateWorkspace = currentWorkspaceCount < maxWorkspaces
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
             {/* Header */}
@@ -73,12 +86,28 @@ export default async function WorkspacePage() {
                                 <p className="text-sm text-gray-500">Manage your newsletter workspaces</p>
                             </div>
                         </div>
-                        <Button asChild className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90">
-                            <Link href="/workspace/create">
-                                <Plus className="w-4 h-4 mr-2" />
-                                Create Workspace
-                            </Link>
-                        </Button>
+                        <div className="flex items-center space-x-4">
+                            {canCreateWorkspace ? (
+                                <Button asChild className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90">
+                                    <Link href="/workspace/create">
+                                        <Plus className="w-4 h-4 mr-2" />
+                                        Create Workspace
+                                    </Link>
+                                </Button>
+                            ) : (
+                                <div className="text-right">
+                                    <p className="text-sm text-gray-600 mb-1">
+                                        {currentWorkspaceCount}/{maxWorkspaces} workspaces used
+                                    </p>
+                                    <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
+                                        <Link href="/pricing">
+                                            <Zap className="w-4 h-4 mr-2" />
+                                            Upgrade to Pro
+                                        </Link>
+                                    </Button>
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </div>
             </header>
@@ -190,23 +219,25 @@ export default async function WorkspacePage() {
                         ))}
 
                         {/* Create New Workspace Card */}
-                        <Card className="border-dashed border-2 hover:border-primary/50 transition-colors">
-                            <CardContent className="flex flex-col items-center justify-center h-full min-h-[200px] text-center">
-                                <div className="w-12 h-12 bg-gradient-to-r from-primary/10 to-purple-600/10 rounded-full flex items-center justify-center mb-4">
-                                    <Plus className="w-6 h-6 text-primary" />
-                                </div>
-                                <h3 className="text-lg font-semibold text-gray-900 mb-2">Create New Workspace</h3>
-                                <p className="text-sm text-gray-500 mb-4">
-                                    Start a new project with separate audiences and campaigns
-                                </p>
-                                <Button asChild className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90">
-                                    <Link href="/workspace/create">
-                                        <Plus className="w-4 h-4 mr-2" />
-                                        Create Workspace
-                                    </Link>
-                                </Button>
-                            </CardContent>
-                        </Card>
+                        {canCreateWorkspace && (
+                            <Card className="border-dashed border-2 hover:border-primary/50 transition-colors">
+                                <CardContent className="flex flex-col items-center justify-center h-full min-h-[200px] text-center">
+                                    <div className="w-12 h-12 bg-gradient-to-r from-primary/10 to-purple-600/10 rounded-full flex items-center justify-center mb-4">
+                                        <Plus className="w-6 h-6 text-primary" />
+                                    </div>
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Create New Workspace</h3>
+                                    <p className="text-sm text-gray-500 mb-4">
+                                        Start a new project with separate audiences and campaigns
+                                    </p>
+                                    <Button asChild className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90">
+                                        <Link href="/workspace/create">
+                                            <Plus className="w-4 h-4 mr-2" />
+                                            Create Workspace
+                                        </Link>
+                                    </Button>
+                                </CardContent>
+                            </Card>
+                        )}
                     </div>
                 )}
             </main>

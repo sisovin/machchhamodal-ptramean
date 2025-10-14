@@ -6,9 +6,14 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { ArrowLeft, Building2, Save } from 'lucide-react'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { ArrowLeft, Building2, Save, AlertTriangle } from 'lucide-react'
 
-export default async function CreateWorkspacePage() {
+export default async function CreateWorkspacePage({
+    searchParams,
+}: {
+    searchParams: { [key: string]: string | string[] | undefined }
+}) {
     const cookieStore = await cookies()
     const accessToken = cookieStore.get('accessToken')?.value
 
@@ -21,6 +26,9 @@ export default async function CreateWorkspacePage() {
     if (!user) {
         redirect('/login')
     }
+
+    // Get error from URL params
+    const error = typeof searchParams.error === 'string' ? searchParams.error : null
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
@@ -59,7 +67,23 @@ export default async function CreateWorkspacePage() {
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
+                        {error && (
+                            <Alert variant="destructive" className="mb-4">
+                                <AlertTriangle className="h-4 w-4" />
+                                <AlertDescription className="text-sm">
+                                    {decodeURIComponent(error)}
+                                </AlertDescription>
+                            </Alert>
+                        )}
+
                         <form action="/workspace/create" method="post" className="space-y-6">
+                            {error && (
+                                <Alert variant="destructive">
+                                    <AlertTriangle className="h-4 w-4" />
+                                    <AlertDescription>{error}</AlertDescription>
+                                </Alert>
+                            )}
+
                             <div className="space-y-2">
                                 <Label htmlFor="name" className="text-sm font-medium">
                                     Workspace Name *

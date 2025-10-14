@@ -28,6 +28,26 @@ export async function POST(request: NextRequest) {
             return NextResponse.redirect(new URL('/workspace/create?error=Name is required', request.url))
         }
 
+        // Check current workspace count and plan limits
+        const existingWorkspaces = await prisma.workspaceMember.findMany({
+            where: { userId: user.id },
+            include: { workspace: true },
+        })
+
+        const planLimits = {
+            free: 1,
+            pro: 5,
+            enterprise: 50
+        }
+
+        const userPlan = existingWorkspaces.length > 0 ? existingWorkspaces[0].workspace.plan : 'free'
+        const currentWorkspaceCount = existingWorkspaces.length
+        const maxWorkspaces = planLimits[userPlan as keyof typeof planLimits] || 1
+
+        if (currentWorkspaceCount >= maxWorkspaces) {
+            return NextResponse.redirect(new URL('/workspace/create?error=Workspace limit reached. Upgrade your plan to create more workspaces.', request.url))
+        }
+
         // Create the workspace
         const workspace = await prisma.workspace.create({
             data: {
