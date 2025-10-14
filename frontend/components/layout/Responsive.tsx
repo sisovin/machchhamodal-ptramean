@@ -34,7 +34,7 @@ const ResponsiveLayout: React.FC<ResponsiveLayoutProps> = ({
     }
 
     return (
-        <div className="min-h-screen bg-background">
+        <div className="w-full min-h-screen bg-background">
             {/* Header */}
             {showHeader && <Header />}
 

@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    experimental: {
-        appDir: true
-    }
+    outputFileTracingRoot: __dirname,
+    allowedDevOrigins: ['localhost', '192.168.100.126']
 }
+
 module.exports = nextConfig
