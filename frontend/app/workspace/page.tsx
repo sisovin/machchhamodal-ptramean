@@ -88,19 +88,30 @@ export default async function WorkspacePage() {
                 {workspaces.length === 0 ? (
                     /* Empty State */
                     <div className="text-center py-12">
-                        <div className="w-24 h-24 bg-gradient-to-r from-primary/10 to-purple-600/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                            <Building2 className="w-12 h-12 text-primary" />
+                        <div className="w-16 h-16 bg-gradient-to-r from-primary to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <Building2 className="w-8 h-8 text-white" />
                         </div>
                         <h2 className="text-2xl font-bold text-gray-900 mb-2">No workspaces yet</h2>
                         <p className="text-gray-600 mb-8 max-w-md mx-auto">
                             Create your first workspace to start building newsletters, managing audiences, and running campaigns.
                         </p>
-                        <Button asChild size="lg" className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90">
-                            <Link href="/workspace/create">
-                                <Plus className="w-5 h-5 mr-2" />
-                                Create Your First Workspace
-                            </Link>
-                        </Button>
+                        <div className="space-y-4">
+                            <Button asChild size="lg" className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90">
+                                <Link href="/workspace/create">
+                                    <Plus className="w-5 h-5 mr-2" />
+                                    Create Your First Workspace
+                                </Link>
+                            </Button>
+                            <div className="text-center">
+                                <p className="text-sm text-gray-500 mb-2">Need help getting started?</p>
+                                <Button asChild variant="outline" size="sm">
+                                    <Link href="/workspace/setup">
+                                        <Settings className="w-4 h-4 mr-2" />
+                                        Setup Guide
+                                    </Link>
+                                </Button>
+                            </div>
+                        </div>
                     </div>
                 ) : (
                     /* Workspaces Grid */
