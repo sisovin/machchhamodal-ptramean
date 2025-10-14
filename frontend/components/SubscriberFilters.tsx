@@ -1,6 +1,16 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select'
+import { ArrowUpDown, Search, X } from 'lucide-react'
 
 interface Subscriber {
     id: string
@@ -99,86 +109,95 @@ export default function SubscriberFilters({ subscribers, onFilteredSubscribersCh
         setSortOrder('desc')
     }
 
+    const hasActiveFilters = searchTerm || consentFilter || tagFilter
+
     return (
         <div className="bg-white px-4 py-3 border-b border-gray-200">
             <div className="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-4 md:items-center">
                 {/* Search */}
-                <div className="flex-1">
-                    <input
+                <div className="flex-1 relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                    <Input
                         type="text"
                         placeholder="Search subscribers..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                        className="pl-10"
                     />
                 </div>
 
                 {/* Consent Filter */}
                 <div className="w-full md:w-48">
-                    <select
-                        value={consentFilter}
-                        onChange={(e) => setConsentFilter(e.target.value)}
-                        className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                    >
-                        <option value="">All Consent Status</option>
-                        <option value="confirmed">Confirmed</option>
-                        <option value="pending">Pending</option>
-                        <option value="unsubscribed">Unsubscribed</option>
-                    </select>
+                    <Select value={consentFilter} onValueChange={setConsentFilter}>
+                        <SelectTrigger>
+                            <SelectValue placeholder="All Consent Status" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="">All Consent Status</SelectItem>
+                            <SelectItem value="confirmed">Confirmed</SelectItem>
+                            <SelectItem value="pending">Pending</SelectItem>
+                            <SelectItem value="unsubscribed">Unsubscribed</SelectItem>
+                        </SelectContent>
+                    </Select>
                 </div>
 
                 {/* Tag Filter */}
                 <div className="w-full md:w-48">
-                    <select
-                        value={tagFilter}
-                        onChange={(e) => setTagFilter(e.target.value)}
-                        className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                    >
-                        <option value="">All Tags</option>
-                        {uniqueTags.map(tag => (
-                            <option key={tag} value={tag}>{tag}</option>
-                        ))}
-                    </select>
+                    <Select value={tagFilter} onValueChange={setTagFilter}>
+                        <SelectTrigger>
+                            <SelectValue placeholder="All Tags" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="">All Tags</SelectItem>
+                            {uniqueTags.map(tag => (
+                                <SelectItem key={tag} value={tag}>{tag}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
                 </div>
 
                 {/* Sort */}
                 <div className="w-full md:w-48">
-                    <select
-                        value={sortBy}
-                        onChange={(e) => setSortBy(e.target.value)}
-                        className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                    >
-                        <option value="createdAt">Sort by Date</option>
-                        <option value="email">Sort by Email</option>
-                        <option value="name">Sort by Name</option>
-                    </select>
+                    <Select value={sortBy} onValueChange={setSortBy}>
+                        <SelectTrigger>
+                            <SelectValue placeholder="Sort by Date" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="createdAt">Sort by Date</SelectItem>
+                            <SelectItem value="email">Sort by Email</SelectItem>
+                            <SelectItem value="name">Sort by Name</SelectItem>
+                        </SelectContent>
+                    </Select>
                 </div>
 
                 {/* Sort Order */}
-                <div className="flex items-center space-x-2">
-                    <button
-                        onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
-                        className="inline-flex items-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
-                    >
-                        {sortOrder === 'asc' ? '↑' : '↓'}
-                    </button>
-                </div>
+                <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
+                    className="shrink-0"
+                >
+                    <ArrowUpDown className="h-4 w-4" />
+                </Button>
 
                 {/* Clear Filters */}
-                <div>
-                    <button
+                {hasActiveFilters && (
+                    <Button
+                        variant="outline"
+                        size="sm"
                         onClick={clearFilters}
-                        className="inline-flex items-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                        className="shrink-0"
                     >
+                        <X className="h-4 w-4 mr-2" />
                         Clear
-                    </button>
-                </div>
+                    </Button>
+                )}
             </div>
 
             {/* Results summary */}
             <div className="mt-3 text-sm text-gray-600">
                 Showing {filteredSubscribers.length} of {subscribers.length} subscribers
-                {(searchTerm || consentFilter || tagFilter) && (
+                {hasActiveFilters && (
                     <span className="ml-2">
                         (filtered from {searchTerm && `search "${searchTerm}"`}
                         {consentFilter && `, consent: ${consentFilter}`}
