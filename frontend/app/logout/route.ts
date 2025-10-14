@@ -1,5 +1,9 @@
-import { logout } from '@/lib/auth-actions'
+import { NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
 
 export async function POST() {
-    await logout()
+    const cookieStore = await cookies()
+    cookieStore.delete('accessToken')
+    cookieStore.delete('refreshToken')
+    return NextResponse.redirect(new URL('/login', process.env.NEXTAUTH_URL || 'http://localhost:3000'))
 }

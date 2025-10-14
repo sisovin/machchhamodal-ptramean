@@ -59,15 +59,15 @@ export default async function DashboardPage() {
                             <div className="flex items-center space-x-2">
                                 <div className="w-8 h-8 bg-gradient-to-r from-primary to-purple-600 rounded-full flex items-center justify-center">
                                     <span className="text-sm font-medium text-white">
-                                        {(user.displayName || user.username || user.email)?.charAt(0).toUpperCase()}
+                                        {(user.displayName || user.username || user.email || 'U')?.charAt(0).toUpperCase()}
                                     </span>
                                 </div>
                                 <div className="hidden md:block">
                                     <p className="text-sm font-medium text-gray-900">
-                                        {user.displayName || user.username}
+                                        {user.displayName || user.username || 'User'}
                                     </p>
                                     <p className="text-xs text-gray-500">
-                                        {user.email}
+                                        {user.email || 'No email'}
                                     </p>
                                 </div>
                             </div>
