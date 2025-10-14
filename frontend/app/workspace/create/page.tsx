@@ -8,6 +8,75 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { ArrowLeft, Building2, Save, AlertTriangle } from 'lucide-react'
+import { PrismaClient } from '@prisma/client'
+import { revalidatePath } from 'next/cache'
+
+const prisma = new PrismaClient()
+
+async function createWorkspace(formData: FormData) {
+    'use server'
+
+    const cookieStore = await cookies()
+    const accessToken = cookieStore.get('accessToken')?.value
+
+    if (!accessToken) {
+        throw new Error('Not authenticated')
+    }
+
+    const user = await getUserFromToken(accessToken)
+
+    if (!user) {
+        throw new Error('User not found')
+    }
+
+    const name = formData.get('name') as string
+
+    if (!name || name.trim().length === 0) {
+        throw new Error('Name is required')
+    }
+
+    // Check current workspace count and plan limits
+    const existingWorkspaces = await prisma.workspaceMember.findMany({
+        where: { userId: user.id },
+        include: { workspace: true },
+    })
+
+    const planLimits = {
+        free: 1,
+        pro: 5,
+        enterprise: 50
+    }
+
+    const userPlan = existingWorkspaces.length > 0 ? existingWorkspaces[0].workspace.plan : 'free'
+    const currentWorkspaceCount = existingWorkspaces.length
+    const maxWorkspaces = planLimits[userPlan as keyof typeof planLimits] || 1
+
+    if (currentWorkspaceCount >= maxWorkspaces) {
+        throw new Error('Workspace limit reached. Upgrade your plan to create more workspaces.')
+    }
+
+    // Create the workspace
+    const workspace = await prisma.workspace.create({
+        data: {
+            name: name.trim(),
+        },
+    })
+
+    // Add the creator as a workspace member with admin role
+    await prisma.workspaceMember.create({
+        data: {
+            userId: user.id,
+            workspaceId: workspace.id,
+            role: 'admin',
+        },
+    })
+
+    // Revalidate the workspace page
+    revalidatePath('/workspace')
+
+    // Redirect to the new workspace
+    redirect(`/workspace/${workspace.id}`)
+}
 
 export default async function CreateWorkspacePage({
     searchParams,
@@ -27,7 +96,7 @@ export default async function CreateWorkspacePage({
         redirect('/login')
     }
 
-    // Get error from URL params
+    // Get error from URL params (for backward compatibility)
     const error = typeof searchParams.error === 'string' ? searchParams.error : null
 
     return (
@@ -67,16 +136,7 @@ export default async function CreateWorkspacePage({
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        {error && (
-                            <Alert variant="destructive" className="mb-4">
-                                <AlertTriangle className="h-4 w-4" />
-                                <AlertDescription className="text-sm">
-                                    {decodeURIComponent(error)}
-                                </AlertDescription>
-                            </Alert>
-                        )}
-
-                        <form action="/workspace/create" method="post" className="space-y-6">
+                        <form action={createWorkspace} className="space-y-6">
                             {error && (
                                 <Alert variant="destructive">
                                     <AlertTriangle className="h-4 w-4" />
